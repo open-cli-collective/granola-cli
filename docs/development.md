@@ -18,7 +18,7 @@ The Makefile exports the standard keyring build tags
 (`keyring_no1password,keyring_nopassage`), so run builds and tests through it
 or set the same `GOFLAGS`.
 
-On macOS outside CI, `make build` signs `granola` with your Apple Development certificate as `org.open-cli-collective.granola`, so a rebuilt binary keeps its own Keychain access (native reads, writes and deletes) instead of asking again. Set `LOCAL_CODESIGN=0` to skip it or `LOCAL_CODESIGN_IDENTITY` to pick a certificate by name or SHA-1 when you have several. See cli-common [distribution.md](https://github.com/open-cli-collective/cli-common/blob/main/docs/distribution.md).
+On macOS outside CI, `make build` signs `granola` with your Apple Development certificate as `org.open-cli-collective.granola`, so a rebuilt binary keeps its own Keychain access (native reads, writes and deletes) instead of asking again. Set `LOCAL_CODESIGN=0` to skip it or `LOCAL_CODESIGN_IDENTITY` to pick a certificate by name or SHA-1 when you have several. A signed build inherits the Keychain grant you gave earlier builds, so build a branch you have not reviewed with plain `go build`, which never signs; `LOCAL_CODESIGN=0 make build` also skips signing, but only a Makefile you trust honors it. See cli-common [distribution.md](https://github.com/open-cli-collective/cli-common/blob/main/docs/distribution.md).
 
 ## Layout
 
