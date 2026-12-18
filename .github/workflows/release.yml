@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   release:
-    uses: open-cli-collective/.github/.github/workflows/release.yml@84addf021fd562bc94733aa852551ffe45b77627 # shared .github
+    uses: open-cli-collective/.github/.github/workflows/release.yml@84addf021fd562bc94733aa852551ffe45b77627 # main; v1 lacks open-cli-collective/.github#55, which keeps an older release from replacing a newer Homebrew cask
     with:
       dry-run: ${{ github.event_name == 'workflow_dispatch' && (inputs.dry-run == true || inputs.dry-run == 'true') }}
     secrets:
